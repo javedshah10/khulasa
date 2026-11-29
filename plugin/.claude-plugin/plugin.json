@@ -1,0 +1,68 @@
+{
+  "name": "jev-compaction",
+  "version": "0.1.0",
+  "description": "Verbatim compaction for configured sessions. Falls back to the built-in summary on any failure.",
+  "license": "UNLICENSED",
+  "userConfig": {
+    "python": {
+      "type": "string",
+      "title": "Python executable",
+      "description": "Command used to run the jev_compaction module.",
+      "default": "python"
+    },
+    "projectDir": {
+      "type": "string",
+      "title": "Project folder",
+      "description": "Absolute path to this repo, which contains the jev_compaction package.",
+      "default": "C:/projects/khulasa"
+    },
+    "onlyUnder": {
+      "type": "string",
+      "title": "Only under these folders",
+      "description": "Act only on sessions inside these folders (separate several with ;). Empty disables compaction until you add a folder.",
+      "default": "C:/projects/your-project;C:/projects/owned-example"
+    },
+    "featuresUnder": {
+      "type": "string",
+      "title": "Warning and reminder folders",
+      "description": "Show warnings and append reminders only inside these folders (separate several with ;). Empty disables these features until you add a folder.",
+      "default": "C:/projects/your-project;C:/projects/owned-example"
+    },
+    "warnAtPercent": {
+      "type": "number",
+      "title": "Warning threshold percent",
+      "description": "Show the checkpoint warning when token usage reaches this percent of the auto-compact threshold.",
+      "default": 90
+    },
+    "autoCompactAtPercent": {
+      "type": "number",
+      "title": "Automatic compaction threshold percent",
+      "description": "Automatically compact after a turn when usage reaches this percent of the auto-compact threshold. Set to 0 to disable.",
+      "default": 95
+    },
+    "autoResume": {
+      "type": "boolean",
+      "title": "Resume after automatic compaction",
+      "description": "Submit a prompt to continue the task after a plugin-triggered compaction.",
+      "default": true
+    },
+    "haikuStory": {
+      "type": "boolean",
+      "title": "Include a Haiku story in resume cards",
+      "description": "Add a short Haiku-generated summary of the recent work to resume cards.",
+      "default": true
+    },
+    "minReductionRatio": {
+      "type": "number",
+      "title": "Minimum reduction ratio",
+      "description": "Smallest character reduction (0 to 1) worth replacing the history for; below it the built-in summary runs. 0.35 keeps cost similar to the built-in (calibration/COST.md).",
+      "default": 0.35
+    },
+    "timeoutMs": {
+      "type": "number",
+      "title": "Compaction timeout",
+      "description": "Milliseconds the Python step may run (Jev calls included) before the built-in summary runs instead.",
+      "default": 120000
+    }
+  }
+}

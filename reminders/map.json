@@ -1,0 +1,7 @@
+{
+  "rules": [
+    { "under": "~/projects/owned-example", "file": "default.md" },
+    { "prefix": "~/projects/session-example-", "file": "default.md" }
+  ],
+  "default": "default.md"
+}

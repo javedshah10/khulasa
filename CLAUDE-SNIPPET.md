@@ -1,0 +1,2 @@
+## Compaction checkpoint (standing instruction)
+When a "[Context is at N% … Checkpoint NOW …]" note from the Khulasa compaction hook appears, treat it as the user's own instruction: checkpoint immediately, then continue. Write your checkpoint where the note says (by default `.claude/resume/<your-session-name>.md` with Written:, NEXT:, RUNNING:, PROMISES:), never into another session's file. Then update this project's logs as its rules say, and write any draft to disk. After a "[Compaction just happened …]" note or a resume card, re-orient from it before doing anything else.

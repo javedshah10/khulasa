@@ -1,0 +1,44 @@
+{
+  "profiles": [
+    {
+      "name": "owned-example",
+      "roots": ["C:/projects/owned-example"],
+      "sections": [
+        "user",
+        "alerts",
+        "live",
+        "checkpoint",
+        "story",
+        "git",
+        "project_log",
+        "pointers",
+        "stats"
+      ],
+      "options": {
+        "owner": "Lead Agent",
+        "session_files": {
+          "Audit Agent": ".claude/resume/audit-agent.md"
+        },
+        "session_headings": {
+          "Reviewer Bot": "Written:, PR UNDER REVIEW:, Findings:, Next:"
+        }
+      }
+    },
+    {
+      "name": "session-example",
+      "roots": ["C:/projects/session-example"],
+      "sections": ["user", "live", "checkpoint", "story", "git", "project_log", "pointers", "stats"],
+      "options": {
+        "per_session": true
+      }
+    },
+    {
+      "name": "default",
+      "roots": ["*"],
+      "sections": ["user", "live", "checkpoint", "story", "git", "project_log", "pointers", "stats"],
+      "options": {
+        "per_session": true
+      }
+    }
+  ]
+}

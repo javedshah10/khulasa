@@ -1,0 +1,19 @@
+__pycache__/
+.pytest_cache/
+briefs/
+luna-*.jsonl
+.env
+luna-*.err
+logs/
+calibration/work/
+
+# Raw transcript dumps for the recall eval (may hold private data): never commit
+calibration/proof/recall/*.txt
+calibration/proof/recall/contexts/
+calibration/proof/recall/answers/
+calibration/proof/recall/grading_sheet.json
+calibration/proof/recall/grading_sheet2.json
+
+# Each user's own settings snapshot (made by recovery/SAVE-GOOD.cmd)
+recovery/settings.known-good.json
+logs/

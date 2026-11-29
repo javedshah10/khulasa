@@ -1,0 +1,53 @@
+{
+  "profiles": [
+    {
+      "name": "owned-example",
+      "roots": [
+        "*/owned-example*"
+      ],
+      "pin_paths": [
+        "CLAUDE.md",
+        "HANDOVER.md",
+        "MEMORY.md",
+        "memory/INDEX.md",
+        "migrations/*.sql",
+        "docs/api/*.md"
+      ],
+      "moved_dirs": [
+        [
+          "docs/mailbox/from-teammate/",
+          "docs/mailbox/from-teammate/done/"
+        ]
+      ],
+      "unpin_paths": [
+        "docs/api/examples/*.md"
+      ],
+      "pin_patterns": [
+        "\\bTEAMMATE (?:Q|DONE|BLOCKED):",
+        "\\b(?:MERGE|HOLD)\\b",
+        "\\bTASK-\\d+\\b",
+        "(?i)\\bevidence checked\\b",
+        "message_(?:listen|post)",
+        "merge_script",
+        "lookup\\.cli",
+        "handoff_tool\\.py"
+      ],
+      "pins_file": true,
+      "inbound_message_globs": [
+        "inbox/*"
+      ]
+    },
+    {
+      "name": "default",
+      "roots": [
+        "*"
+      ],
+      "pin_paths": [
+        "CLAUDE.md",
+        "HANDOVER.md",
+        "MEMORY.md",
+        "memory/INDEX.md"
+      ]
+    }
+  ]
+}
