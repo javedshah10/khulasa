@@ -56,3 +56,6 @@ It is read-only and never opens secret files. It says NO STRONG MATCH when no fi
 ## Tests
     python -m pytest -q
     claude plugin test plugin
+
+## License
+MIT. See `LICENSE`.
