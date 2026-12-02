@@ -9,7 +9,7 @@ It also ships **Dalil** ("the guide"), a fast "where is X?" search over a reposi
 - At 95% it compacts. The newest calls stay whole. Older tool calls go into one "Earlier work digest" that keeps their key lines once, with a pointer to the full transcript per call.
 - It always keeps the user's words, messages to and from other sessions, commands that changed state, test counts and task ids.
 - A file the session wrote or read becomes a "re-read <path>" pointer only when a hash check shows the file on disk still matches.
-- After compaction, each session gets its own resume card: the user's last words, the newest messages from other sessions, its running tasks, its own checkpoint, git state and a short story of the current task. Then it resumes by itself.
+- After compaction, each session gets its own resume card: the user's last words, the newest messages from other sessions, its running tasks (each with its start time, last output time and a check command), its own checkpoint, git state and a short story of the current task. Then it resumes by itself.
 - Jev (TypeSafe's scoring model) ranks which old outputs still matter. When Jev is unreachable, every call gets a neutral score and the rules decide alone.
 - If a compaction would save under 35%, or anything fails, Claude Code's built-in summary runs instead, so a session never breaks.
 
