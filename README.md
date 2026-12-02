@@ -40,6 +40,13 @@ Thirty-three questions from two sessions is a small sample.
 
 The shipped defaults point at example folders under `C:/projects/`, so nothing runs until you add your own.
 
+## Platforms
+- **Windows:** built and used daily on Windows 11.
+- **Linux and macOS:** the Python core and its tests also run on Linux (checked under WSL). The plugin itself has not yet been tried in a live Linux or macOS Claude Code session. Differences:
+  - set the plugin option `python` to `python3` if `python` is not on your PATH;
+  - run `python3 add_project.py` and `python3 add_session.py` instead of the `.cmd` launchers;
+  - `recovery/RESTORE.cmd` is Windows only; elsewhere, create `~/.claude/jev-compaction.off` to switch the hook off.
+
 ## Control
 - **Off switch:** create `~/.claude/jev-compaction.off`. The hook then does nothing.
 - **Full restore:** `recovery/RESTORE.cmd`. See `RECOVERY.md`.

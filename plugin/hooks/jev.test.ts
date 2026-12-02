@@ -38,6 +38,7 @@ const good = (before: number, after: number) => ({
 type Fake = {
   cwd?: string;
   exists?: boolean;
+  env?: Record<string, string>;
   run?: () => { exitCode: number; stdout: string; stderr: string };
   cardRun?: (argv: readonly string[]) => { exitCode: number; stdout: string; stderr: string };
   modelResult?: unknown;
@@ -71,7 +72,7 @@ function world($: unknown, on: Parameters<typeof mock.env>[0], fake: Fake) {
     commandCalls: [] as string[],
     events: [] as string[],
   };
-  mock.env(on, { USERPROFILE: 'C:/Users/test' });
+  mock.env(on, fake.env ?? { USERPROFILE: 'C:/Users/test' });
   on('fs.exists', async (_$, e) => {
     seen.exists.push(e.path);
     return { value: fake.exists ?? false };
@@ -149,6 +150,15 @@ const completedTurn = (extra: { agentId?: string; isAborted?: boolean } = {}) =>
   turnId: 'turn-1',
   reason: extra.isAborted ? 'aborted' as const : 'answer' as const,
   ...(extra.agentId ? { agentId: extra.agentId } : {}),
+});
+
+test('off-switch on Linux: HOME is used when USERPROFILE is absent', async ($, on) => {
+  const seen = world($, on, { exists: true, env: { HOME: '/home/test' } });
+  const out = await $.session.compact(compactInput('manual'));
+  expect(out).toEqual({ skip: BUILT_IN });
+  // On a Windows test host the engine may prefix a drive letter: compare the tail.
+  expect(seen.exists.map((p) => p.replace(/\\/g, '/').replace(/^[A-Za-z]:/, ''))).toEqual(['/home/test/.claude/jev-compaction.off']);
+  expect(seen.runs.length).toBe(0);
 });
 
 test('off-switch file present -> next(e), Python never run', async ($, on) => {

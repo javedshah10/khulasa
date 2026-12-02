@@ -201,7 +201,8 @@ type State = {
 // Off switch and trial guard, shared by the compaction handler and the warning hooks.
 // Returns the session cwd when the plugin may act, else undefined.
 async function guard($: Dollar, cfg: Cfg): Promise<string | undefined> {
-  const home = await $.env.get('USERPROFILE');
+  // USERPROFILE on Windows, HOME on Linux and macOS.
+  const home = (await $.env.get('USERPROFILE')) || (await $.env.get('HOME'));
   if (home && (await $.fs.exists(`${home}/.claude/jev-compaction.off`))) return undefined;
   const cwd = await $.session.cwd();
   if (!isUnder(cwd, cfg.roots)) return undefined;
