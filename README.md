@@ -42,6 +42,7 @@ The shipped defaults point at example folders under `C:/projects/`, so nothing r
 
 ## Platforms
 - **Windows:** built and used daily on Windows 11.
+- **Claude Code desktop app and terminal CLI:** used daily in the desktop app. In the terminal CLI the plugin loads and compaction runs through it (checked with a short session); a long CLI session has not been tested yet.
 - **Linux and macOS:** the Python core and its tests also run on Linux (checked under WSL). The plugin itself has not yet been tried in a live Linux or macOS Claude Code session. Differences:
   - set the plugin option `python` to `python3` if `python` is not on your PATH;
   - run `python3 add_project.py` and `python3 add_session.py` instead of the `.cmd` launchers;
