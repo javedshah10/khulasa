@@ -412,6 +412,10 @@ def _task_exited(path: str) -> bool:
 
 
 def _running_tasks(messages: list[dict[str, Any]]) -> list[tuple[str, str]]:
+    return _running_tasks_and_files(messages)[0]
+
+
+def _running_tasks_and_files(messages: list[dict[str, Any]]) -> tuple[list[tuple[str, str]], dict[str, str]]:
     running: dict[str, str] = {}
     descriptions: dict[str, str] = {}
     outputs: dict[str, str] = {}
@@ -471,7 +475,7 @@ def _running_tasks(messages: list[dict[str, Any]]) -> list[tuple[str, str]]:
                     running.pop(task_match.group(1).strip(), None)
     for task_id in [task_id for task_id in running if task_id in outputs and _task_exited(outputs[task_id])]:
         running.pop(task_id)
-    return list(reversed(list(running.items())))
+    return list(reversed(list(running.items()))), {k: v for k, v in outputs.items() if k in running}
 
 
 def _tool_command(use: dict[str, Any]) -> tuple[str, str] | None:
@@ -584,14 +588,37 @@ def _live_context(messages: list[dict] | None,
     filename = message_file[0] if status == "ok" and message_file else None
     sent = _frontmatter_sent(_read_text(DISCORD_INBOX / filename)) if filename else None
     reply, channel = _message_reply(messages, filename)
+    running_items, running_files = _running_tasks_and_files(messages)
     return {
-        "running": _running_tasks(messages),
+        "running": running_items,
+        "running_files": running_files,
         "filename": filename,
         "sent": sent,
         "reply": reply,
         "channel": channel,
         "working": _working_directories(messages),
     }
+
+
+def _task_check_lines(running: list[tuple[str, str]], files: dict[str, str], limit: int = 3) -> list[str]:
+    """Per running task with an output file: when it started, when it last wrote, and the command that
+    checks it. A card is written once; these let the agent confirm a task in one step (cards have carried a task
+    as running after it had ended)."""
+    lines = []
+    for task_id, _ in running:
+        path = files.get(task_id)
+        if not path or len(lines) >= limit:
+            continue
+        try:
+            st = os.stat(path)
+        except OSError:
+            lines.append(f"  {_clip(task_id, 40)}: output file missing; treat as ended; check: ls \"{path}\"")
+            continue
+        born = getattr(st, "st_birthtime", None) or (st.st_ctime if os.name == "nt" else None)
+        when = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%d %b %H:%M UTC")
+        started = f"started {when(born)}, " if born else ""
+        lines.append(f"  {_clip(task_id, 40)}: {started}last output {when(st.st_mtime)}; check: tail -3 \"{path}\"")
+    return lines
 
 
 def _live_section(context: dict[str, Any], *, guest: bool = False) -> str:
@@ -615,6 +642,7 @@ def _live_section(context: dict[str, Any], *, guest: bool = False) -> str:
     lines = [
         "## Live (from this session's transcript)",
         f"Running: {_clip(running_text, 230)}",
+        *_task_check_lines(context["running"], context.get("running_files") or {}),
     ]
     if not guest:
         filename = context["filename"]

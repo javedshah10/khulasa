@@ -1042,3 +1042,22 @@ def test_shipped_session_profile_matches_session_root():
     profiles = card_module._load_profiles(str(REPO_ROOT))
     name = card_module._select_profile(r"C:/projects/session-example/runs/x", profiles)["name"]
     assert name == "session-example"
+
+
+def test_running_task_shows_its_times_and_a_check_command(tmp_path):
+    # A card is written once, so each running task carries when it last wrote and how to check it.
+    root = _repo(tmp_path)
+    project = _project(tmp_path, root, ["live"])
+    live_file = tmp_path / "blive2.output"
+    live_file.write_text("still going\n", encoding="utf-8")
+    messages = [
+        {"role": "assistant", "toolUses": [{"tool_use_id": "b", "tool": "Bash", "input": {"description": "watcher"}}]},
+        {"role": "user", "toolResults": [{"tool_use_id": "b",
+                                          "text": f"Command running in background with ID: blive2. Output is being written to: {live_file}"}]},
+    ]
+
+    card = build_card(str(root), messages, str(project))
+
+    line = next(line for line in card.splitlines() if line.startswith("  blive2:"))
+    assert "last output" in line and "UTC" in line
+    assert f'check: tail -3 "{live_file}"' in line
